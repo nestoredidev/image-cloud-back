@@ -7,7 +7,6 @@ import com.image.upload.users.entity.Users;
 import com.image.upload.users.mapper.UserMapper;
 import com.image.upload.users.repository.UserRepository;
 import lombok.AllArgsConstructor;
-import lombok.Setter;
 import org.springframework.stereotype.Service;
 
 @Service

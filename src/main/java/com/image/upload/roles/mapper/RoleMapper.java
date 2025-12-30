@@ -4,7 +4,6 @@ import com.image.upload.permissions.entity.Permissions;
 import com.image.upload.roles.dto.RoleDto;
 import com.image.upload.roles.dto.RoleUpsertDto;
 import com.image.upload.roles.entity.Roles;
-import com.image.upload.users.dto.UpsertUserDto;
 
 import java.util.ArrayList;
 

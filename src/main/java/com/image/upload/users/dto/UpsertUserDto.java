@@ -1,6 +1,5 @@
 package com.image.upload.users.dto;
 
-import com.image.upload.roles.entity.Roles;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import lombok.*;
