@@ -5,12 +5,14 @@ import com.image.upload.exception.BadRequestException;
 import com.image.upload.imagen.dto.ImageDto;
 import com.image.upload.imagen.service.IImagenService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+@Slf4j
 @RestController
 @RequestMapping("/api/v1/cloudflare/images")
 @RequiredArgsConstructor
@@ -29,9 +31,10 @@ public class CloudflareImageController {
     }
 
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/delete/{id}")
     public ResponseEntity<PageResponse<String>> deleteImage(@PathVariable Long id) throws Exception {
         var response = imageService.deleteImageCloudflare(id);
+        log.info("Image deleted Cloudflare successfully: {}", response.getMessage());
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 

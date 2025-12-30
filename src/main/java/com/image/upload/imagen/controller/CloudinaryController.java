@@ -33,4 +33,11 @@ public class CloudinaryController {
         log.info("Image updated Cloudinary successfully: {}", response.getMessage());
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
+
+    @DeleteMapping("/delete/{imageId}")
+    public ResponseEntity<PageResponse<String>> deleteImage(@PathVariable Long imageId) throws Exception {
+        var response = imageService.deleteImageCloudinary(imageId);
+        log.info("Image deleted Cloudinary successfully: {}", response.getMessage());
+        return ResponseEntity.status(HttpStatus.OK).body(response);
+    }
 }

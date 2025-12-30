@@ -23,4 +23,7 @@ public interface IImagenService {
     PageResponse<ImageDto> updateImageCloudinary(Long imageId, MultipartFile file) throws Exception;
 
     PageResponse<String> deleteImageCloudflare(Long imageId) throws Exception;
+
+    PageResponse<String> deleteImageCloudinary(Long imageId) throws Exception;
+
 }

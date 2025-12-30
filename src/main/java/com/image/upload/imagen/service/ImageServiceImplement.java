@@ -15,6 +15,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.util.Map;
+import java.util.Objects;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -69,9 +71,9 @@ public class ImageServiceImplement implements IImagenService {
         String publicId = (String) uploadResult.get("public_id");
         var existUser = userRepository.findById(userId)
                 .orElseThrow(() -> new ResourceNotFoundException("Usuario no encontrado"));
-
+        String code = UUID.randomUUID().toString().substring(0, 4);
         Image image = new Image();
-        image.setName(file.getOriginalFilename());
+        image.setName(code.concat(Objects.requireNonNull(file.getOriginalFilename())));
         image.setImagenId(publicId);
         image.setImageUrl(url);
         image.setUser(existUser);
@@ -98,8 +100,9 @@ public class ImageServiceImplement implements IImagenService {
 
         var existUser = userRepository.findById(userId)
                 .orElseThrow(() -> new ResourceNotFoundException("Usuario no encontrado"));
+        String code = UUID.randomUUID().toString().substring(0, 4);
         Image image = new Image();
-        image.setName(file.getOriginalFilename());
+        image.setName(code.concat(Objects.requireNonNull(file.getOriginalFilename())));
         image.setImagenId(publicId);
         image.setImageUrl(url);
         image.setUser(existUser);
@@ -159,6 +162,19 @@ public class ImageServiceImplement implements IImagenService {
         Image image = imageRepository.findById(imageId)
                 .orElseThrow(() -> new ResourceNotFoundException("Imagen no encontrada"));
         cloudflareService.delete(image.getImagenId());
+        imageRepository.deleteById(image.getId());
+        return PageResponse.single(
+                image.getName(),
+                200,
+                "Imagen eliminada exitosamente"
+        );
+    }
+
+    @Override
+    public PageResponse<String> deleteImageCloudinary(Long imageId) throws Exception {
+        Image image = imageRepository.findById(imageId)
+                .orElseThrow(() -> new ResourceNotFoundException("Imagen no encontrada"));
+        cloudinaryService.delete(image.getImagenId());
         imageRepository.deleteById(image.getId());
         return PageResponse.single(
                 image.getName(),
