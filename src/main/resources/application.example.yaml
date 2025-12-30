@@ -1,0 +1,60 @@
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/upload_image_db
+    username: postgres
+    password: 123456
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    # File Configuration
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+  destination:
+    folder: resources/static/
+
+# JWT configuration
+security:
+  jwt:
+    key:
+      private: myprivatekey
+    user:
+      generator: usergeneratorkey1134
+    expiration:
+      time: 2700000 # 45 minutes in milliseconds
+    refresh:
+      expiration:
+        time: 604800000 # 7 days in milliseconds
+
+#aws s3 configuration
+aws:
+  access:
+    key:  # aqui va la clave publica aws
+  secret:
+    key:  # aqui va la clave secreta aws
+  region: # aqui va la region aws
+  # claudinary configuration
+cloudinary:
+  cloud-name:  # aqui va el nombre de la nube
+  api-key:  # aqui va la api key
+  api-secret:  # aqui va la api secret
+# cloudfire configuration
+cloudflare:
+  public-url:  # aqui va la url publica cloudflare
+  bucket-name: # aqui va el nombre del bucket cloudflare
+  endpoint-url:  # aqui va el endpoint cloudflare
+  key-id:  # aqui va el key id cloudflare
+  access-secret-key:  # aqui va la access secret key cloudflare
+  token-value:  # aqui va el token value cloudflare
+  provider-name:  # aqui va el provider name cloudflare
+#logging configuration
+logging:
+  level:
+    software:
+      amazon:
+        awssdk: debug
